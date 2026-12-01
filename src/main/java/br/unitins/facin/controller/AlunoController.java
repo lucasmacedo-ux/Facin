@@ -10,8 +10,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.LocalDate;
+
 @Controller
 public class AlunoController {
+
+    private static final int ANO_MINIMO_NASCIMENTO = 1900;
 
     private final AlunoRepository repository;
 
@@ -34,6 +38,14 @@ public class AlunoController {
 
     @PostMapping("/cadastro")
     public String salvar(@Valid Aluno aluno, BindingResult result, RedirectAttributes redirect) {
+        // Data de nascimento: de 1900 até hoje (o @Past já recusa datas futuras).
+        LocalDate nascimento = aluno.getDataNascimento();
+        if (nascimento != null && !result.hasFieldErrors("dataNascimento")
+                && nascimento.getYear() < ANO_MINIMO_NASCIMENTO) {
+            result.rejectValue("dataNascimento", "anoInvalido",
+                    "A data de nascimento deve estar entre 1900 e hoje.");
+        }
+
         // Verifica duplicidade somente quando o campo já passou na validação de formato.
         String cpfDigitos = aluno.getCpf() == null ? null : aluno.getCpf().replaceAll("\\D", "");
 

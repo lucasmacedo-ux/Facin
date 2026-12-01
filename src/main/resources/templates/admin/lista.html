@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Facin - Cadastros</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/img/logo-icone.svg}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
@@ -12,6 +13,7 @@
 <body>
 <header class="topo">
     <div class="marca">
+        <img th:src="@{/img/logo-icone.svg}" alt="Facin">
         <strong>Facin</strong><span>Painel do administrador</span>
         <form th:action="@{/logout}" method="post"><button type="submit" class="sair">Sair</button></form>
     </div>
@@ -63,6 +65,6 @@
     <div class="vazio" th:if="${alunos.isEmpty()}">Nenhum cadastro encontrado.</div>
 </div>
 </main>
-<footer>Facin - Unitins</footer>
+<footer>Facin · Unitins</footer>
 </body>
 </html>

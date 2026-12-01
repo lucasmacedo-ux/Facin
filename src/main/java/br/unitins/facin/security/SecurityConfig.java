@@ -16,8 +16,8 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                // Páginas públicas: formulário de cadastro, login e arquivos de estilo
-                .requestMatchers("/", "/cadastro", "/login", "/error", "/css/**").permitAll()
+                // Páginas públicas: formulário de cadastro, login, estilos e imagens
+                .requestMatchers("/", "/cadastro", "/login", "/error", "/css/**", "/img/**").permitAll()
                 // Área restrita: somente administradores
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().denyAll())

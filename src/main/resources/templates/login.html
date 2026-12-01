@@ -3,36 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Facin - Login do administrador</title>
+    <title>Facin - Acesso do administrador</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/img/logo-icone.svg}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/facin.css}">
 </head>
 <body>
-<header class="topo">
-    <div class="marca"><strong>Facin</strong><span>Fácil Informação</span></div>
-</header>
-<main>
-<div class="card">
-    <h1>Área do administrador</h1>
-    <p class="sub">Entre para consultar os cadastros.</p>
+<div class="login">
+    <section class="login-painel">
+        <div class="login-marca">
+            <img th:src="@{/img/logo-icone.svg}" alt="Facin">
+            <div><strong>Facin</strong><span>Fácil Informação</span></div>
+        </div>
+        <p class="login-descricao">Sistema de cadastro acadêmico da Unitins. Entre para consultar os cadastros.</p>
 
-    <div class="aviso erro" th:if="${param.error}">Usuário ou senha inválidos.</div>
-    <div class="aviso ok" th:if="${param.logout}">Você saiu do sistema.</div>
+        <div class="aviso erro" th:if="${param.error}">Usuário ou senha inválidos.</div>
+        <div class="aviso ok" th:if="${param.logout}">Você saiu do sistema.</div>
 
-    <form th:action="@{/login}" method="post">
-        <label for="username">Usuário</label>
-        <input type="text" id="username" name="username" autocomplete="username" autofocus required>
+        <form th:action="@{/login}" method="post" style="margin-top:14px">
+            <div class="campo-icone">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" id="username" name="username" placeholder="Usuário" autocomplete="username" autofocus required>
+            </div>
+            <div class="campo-icone">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="password" id="password" name="password" placeholder="Senha" autocomplete="current-password" required>
+                <button type="button" class="olho" id="olho" aria-label="Mostrar ou ocultar a senha">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+            </div>
+            <button type="submit" class="btn-principal">Acessar</button>
+        </form>
 
-        <label for="password">Senha</label>
-        <input type="password" id="password" name="password" autocomplete="current-password" required>
+        <div class="separador"><span>ou</span></div>
+        <a class="botao secundario btn-secundario" th:href="@{/cadastro}">Ir para o cadastro de aluno</a>
+    </section>
 
-        <button type="submit" class="largura">Entrar</button>
-    </form>
-    <p class="sub" style="margin-top:18px"><a th:href="@{/cadastro}">Voltar ao formulário de cadastro</a></p>
+    <section class="login-visual">
+        <div class="conteudo">
+            <h2>Cadastro acadêmico simples, digital e seguro</h2>
+            <ul class="beneficios">
+                <li>Substitui o cadastro feito à mão, em papel</li>
+                <li>Dados guardados no banco de dados da instituição</li>
+                <li>Consulta rápida e restrita ao administrador</li>
+            </ul>
+            <div class="rodape">Facin · Unitins</div>
+        </div>
+    </section>
 </div>
-</main>
-<footer>Facin - Unitins</footer>
+<script>
+    document.getElementById('olho').addEventListener('click', function () {
+        var campo = document.getElementById('password');
+        campo.type = campo.type === 'password' ? 'text' : 'password';
+    });
+</script>
 </body>
 </html>
