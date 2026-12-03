@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Facin - Pré-cadastro</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/img/logo-icone.svg}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/facin.css}">
+</head>
+<body>
+<div class="login">
+    <section class="login-painel">
+        <div class="login-marca">
+            <img th:src="@{/img/logo-icone.svg}" alt="Facin">
+            <div><strong>Facin</strong><span>Fácil Informação</span></div>
+        </div>
+        <h1 class="titulo-tela">Primeiro acesso</h1>
+        <p class="login-descricao">Informe o seu e-mail institucional (<strong th:text="${dominio}">@mail.uft.edu.br</strong>). Enviaremos um código de confirmação.</p>
+
+        <div class="aviso erro" th:if="${erro}" th:text="${erro}"></div>
+
+        <form th:action="@{/pre-cadastro}" method="post" style="margin-top:14px">
+            <div class="campo-icone">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <input type="email" id="email" name="email" th:value="${email}" placeholder="seu.nome@mail.uft.edu.br" autocomplete="email" autofocus required>
+            </div>
+            <button type="submit" class="btn-principal">Enviar código</button>
+        </form>
+        <a class="link-texto" th:href="@{/login}">Já tenho conta. Entrar</a>
+    </section>
+
+    <section class="login-visual">
+        <div class="conteudo">
+            <h2>Como funciona o primeiro acesso</h2>
+            <ol class="passos">
+                <li>Informe o seu e-mail institucional</li>
+                <li>Digite o código recebido e crie a sua senha</li>
+                <li>Entre e preencha o seu cadastro</li>
+            </ol>
+            <div class="rodape">Facin · Unitins</div>
+        </div>
+    </section>
+</div>
+<script>
+    document.querySelectorAll('.olho').forEach(function (botao) {
+        botao.addEventListener('click', function () {
+            var campo = document.getElementById(botao.dataset.alvo);
+            campo.type = campo.type === 'password' ? 'text' : 'password';
+        });
+    });
+</script>
+</body>
+</html>
