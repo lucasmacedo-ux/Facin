@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Max;
@@ -26,6 +28,11 @@ public class Aluno {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    // Conta de acesso a que este cadastro pertence (definida pelo servidor, nunca pelo formulário).
+    @OneToOne
+    @JoinColumn(name = "conta_id", unique = true)
+    private Conta conta;
 
     // ---------- Dados pessoais ----------
 
@@ -122,6 +129,9 @@ public class Aluno {
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+
+    public Conta getConta() { return conta; }
+    public void setConta(Conta conta) { this.conta = conta; }
 
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }

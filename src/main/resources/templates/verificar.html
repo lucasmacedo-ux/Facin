@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Facin - Confirmar e-mail</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/img/logo-icone.svg}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/facin.css}">
+</head>
+<body>
+<div class="login">
+    <section class="login-painel">
+        <div class="login-marca">
+            <img th:src="@{/img/logo-icone.svg}" alt="Facin">
+            <div><strong>Facin</strong><span>Fácil Informação</span></div>
+        </div>
+        <h1 class="titulo-tela">Confirme o seu e-mail</h1>
+        <p class="login-descricao">Digite o código de 6 dígitos que enviamos e crie a sua senha.</p>
+
+        <div class="aviso ok" th:if="${aviso}" th:text="${aviso}"></div>
+        <div class="aviso erro" th:if="${erro}" th:text="${erro}"></div>
+
+        <form th:action="@{/verificar}" method="post" style="margin-top:14px">
+            <div class="campo-icone">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <input type="email" id="email" name="email" th:value="${email}" readonly>
+            </div>
+            <div class="campo-icone">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3"/></svg>
+                <input type="text" id="codigo" name="codigo" class="codigo" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" autofocus required>
+            </div>
+            <div class="campo-icone">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="password" id="senha" name="senha" placeholder="Nova senha" autocomplete="new-password" required>
+                <button type="button" class="olho" data-alvo="senha" aria-label="Mostrar ou ocultar a senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <div class="campo-icone">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="password" id="confirmacao" name="confirmacao" placeholder="Repita a senha" autocomplete="new-password" required>
+                <button type="button" class="olho" data-alvo="confirmacao" aria-label="Mostrar ou ocultar a senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <p class="dica-campo">De 8 a 72 caracteres, com letras e números.</p>
+            <button type="submit" class="btn-principal">Criar conta</button>
+        </form>
+
+        <form class="reenvio" th:action="@{/pre-cadastro}" method="post">
+            <input type="hidden" name="email" th:value="${email}">
+            <button type="submit">Reenviar código</button>
+        </form>
+        <a class="link-texto" th:href="@{/login}">Voltar ao login</a>
+    </section>
+
+    <section class="login-visual">
+        <div class="conteudo">
+            <h2>Quase lá</h2>
+            <ol class="passos">
+                <li>O código vale por 10 minutos</li>
+                <li>Você tem 5 tentativas para digitá-lo</li>
+                <li>Depois de criar a senha, é só entrar e preencher o cadastro</li>
+            </ol>
+            <div class="rodape">Facin · Unitins</div>
+        </div>
+    </section>
+</div>
+<script>
+    document.querySelectorAll('.olho').forEach(function (botao) {
+        botao.addEventListener('click', function () {
+            var campo = document.getElementById(botao.dataset.alvo);
+            campo.type = campo.type === 'password' ? 'text' : 'password';
+        });
+    });
+</script>
+</body>
+</html>

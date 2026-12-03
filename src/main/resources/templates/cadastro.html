@@ -15,7 +15,8 @@
     <div class="marca">
         <img th:src="@{/img/logo-icone.svg}" alt="Facin">
         <strong>Facin</strong><span>Fácil Informação</span>
-        <a class="link-topo" th:href="@{/login}">Área do administrador</a>
+        <span class="usuario" th:text="${emailConta}"></span>
+        <form th:action="@{/logout}" method="post"><button type="submit" class="sair">Sair</button></form>
     </div>
 </header>
 
@@ -24,7 +25,7 @@
 
     <div class="form-topo">
         <h1>Cadastro de Aluno</h1>
-        <p>Preencha seus dados pessoais. As informações ficam armazenadas com segurança no banco de dados da instituição.</p>
+        <p>Preencha seus dados pessoais. As informações ficam armazenadas com segurança no banco de dados da instituição, e você pode voltar aqui para corrigi-las quando precisar.</p>
         <div class="nota">* Indica uma pergunta obrigatória</div>
     </div>
 
@@ -128,7 +129,8 @@
         </div>
         <div class="pergunta" th:classappend="${#fields.hasErrors('email')} ? 'com-erro'">
             <label class="titulo" for="email">E-mail<span class="obrig">*</span></label>
-            <input type="email" id="email" th:field="*{email}" placeholder="Sua resposta" autocomplete="email">
+            <p class="dica">E-mail institucional da sua conta. Não pode ser alterado.</p>
+            <input type="email" id="email" th:field="*{email}" readonly>
             <div class="erro" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
         </div>
         <div class="pergunta" th:classappend="${#fields.hasErrors('telefone')} ? 'com-erro'">

@@ -7,6 +7,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 
 @Configuration
 @EnableWebSecurity
@@ -16,19 +17,30 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                // Páginas públicas: formulário de cadastro, login, estilos e imagens
-                .requestMatchers("/", "/cadastro", "/login", "/error", "/css/**", "/img/**").permitAll()
+                // Páginas públicas: login, pré-cadastro, confirmação do código, estilos e imagens
+                .requestMatchers("/", "/login", "/pre-cadastro", "/verificar", "/error", "/css/**", "/img/**").permitAll()
+                // O aluno só acessa o próprio cadastro
+                .requestMatchers("/cadastro").hasRole("ALUNO")
                 // Área restrita: somente administradores
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().denyAll())
             .formLogin(form -> form
                 .loginPage("/login")
-                .defaultSuccessUrl("/admin", true)
+                .successHandler(direcionarPorPerfil())
                 .permitAll())
             .logout(logout -> logout
                 .logoutSuccessUrl("/login?logout")
                 .permitAll());
         return http.build();
+    }
+
+    /** Administrador vai para o painel; aluno vai para o próprio cadastro. */
+    private AuthenticationSuccessHandler direcionarPorPerfil() {
+        return (request, response, authentication) -> {
+            boolean admin = authentication.getAuthorities().stream()
+                    .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+            response.sendRedirect(request.getContextPath() + (admin ? "/admin" : "/cadastro"));
+        };
     }
 
     @Bean

@@ -157,3 +157,22 @@ body.pagina-form { background: var(--fundo-form); }
 .enviar button { margin: 0; min-width: 210px; padding: 14px 24px; font-size: 16px; }
 .enviar p { margin: 0; max-width: 340px; font-size: 13px; color: var(--azul-esverdeado); }
 .pergunta .erro:empty { display: none; }
+
+/* ---------- Pré-cadastro e confirmação (usam a tela dividida do login) ---------- */
+.login .titulo-tela { font-family: 'Poppins', Arial, sans-serif; color: var(--verde-escuro); font-size: 24px; margin: 0 0 6px; }
+.login .campo-icone input[readonly] { background: #f3f8f5; color: #40524a; }
+.login .campo-icone input.codigo { letter-spacing: 8px; font-size: 20px; font-weight: 600; text-align: center; padding-left: 44px; }
+.login form .dica-campo { font-size: 13px; color: var(--azul-esverdeado); margin: -4px 0 12px; }
+.login .link-texto { display: block; text-align: center; margin-top: 16px; font-size: 14px; }
+.login form.reenvio { margin-top: 14px; text-align: center; }
+.login form.reenvio button { background: transparent; color: var(--azul-esverdeado); border: 0; padding: 6px; width: auto;
+                              font-family: 'Inter', Arial, sans-serif; font-weight: 500; font-size: 14px; text-decoration: underline; }
+.login form.reenvio button:hover { background: transparent; color: var(--verde-escuro); }
+.passos { list-style: none; counter-reset: passo; padding: 0; margin: 0 0 30px; }
+.passos li { counter-increment: passo; display: flex; gap: 14px; align-items: flex-start; margin: 16px 0; font-size: 17px; }
+.passos li::before { content: counter(passo); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ambar);
+    color: var(--verde-escuro); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
+    font-family: 'Poppins', Arial, sans-serif; }
+header.topo .usuario { margin-left: auto; color: var(--menta); font-size: 13px; }
+header.topo .usuario + form { margin-left: 14px; }
+.pergunta input[readonly] { color: #6b7f75; cursor: not-allowed; }
