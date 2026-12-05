@@ -1,13 +1,13 @@
 # Facin – Fácil Informação
 
-Sistema de gestão acadêmica para cadastro digital e seguro de dados de alunos, desenvolvido para a **Unitins** como parte do Projeto Extensionista Integrador II.
+Sistema de gestão acadêmica para cadastro digital e seguro de dados de alunos, desenvolvido para a **UFT** como parte do Projeto Extensionista Integrador II.
 
 ## Identificação do projeto
 
 | Item | Descrição |
 |---|---|
 | **Projeto** | Facin (Fácil Informação) |
-| **Instituição parceira** | Unitins |
+| **Instituição parceira** | UFT |
 | **Disciplina** | Projeto Extensionista Integrador II |
 | **Integrante** | Lucas Macedo Leal |
 
