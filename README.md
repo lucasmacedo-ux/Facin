@@ -29,6 +29,7 @@ Digitalizar o cadastro de alunos, permitindo que cada aluno registre seus dados 
 - [x] Validação dos campos (CPF, e-mail, telefone, campos obrigatórios)
 - [x] Gravação em banco de dados MySQL
 - [x] Senhas armazenadas com hash BCrypt (nunca em texto puro)
+- [x] Autenticação de usuário
 
 ### Em desenvolvimento
 
